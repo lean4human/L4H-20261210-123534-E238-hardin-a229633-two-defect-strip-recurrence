@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin n and Fin 4 encode the bounded indices. Height zero has an auxiliary Lean count, but every recurrence argument is at least four.",
+      "clause": "array-domain",
+      "conclusion": "The cardinality of that filtered universe is the literal natural-number count a(n) used in the recurrence.",
+      "definitions": "The map Fin n × Fin 4 → Fin 3 specifies the exact rectangular array and uses precisely the available labels 0, 1 and 2.",
+      "dependencies": "The count depends on the local bond geometry, defects and Canonical definitions in Target.lean, with finiteness supplied by Mathlib.",
+      "hypotheses": "The source imposes exact defect count and row-major introduction order, both filters are conjoined on the complete finite universe.",
+      "nonvacuity": "The finite universe includes all functions without any existence assumption. The source lists nonzero counts, including 10227 at height four.",
+      "quantifiers": "For every positive height the finite array domain has n rows and four columns, with a choice of one of three labels at every site.",
+      "scope_and_credit": "This clause is the literal width-four count in OEIS A229633 NAME, HTML line 131, credited to R. H. Hardin.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no wraparound at the last row or column. A single row has only three horizontal bonds, with no cross-row contributions.",
+      "clause": "bond-geometry",
+      "conclusion": "The horizontal set and the union of an antidiagonal with its swap describe exactly the three unordered bond families in the source.",
+      "definitions": "Fin 3 indexes the three adjacent column pairs in Fin 4. castSucc and succ are the lower and upper column, and Prod.swap gives the other diagonal.",
+      "dependencies": "The between set is used only on successive rows by tailDefects, while horizontal is used within a row by defects and tailDefects.",
+      "hypotheses": "The endpoints must both be in the rectangle. The list of rows and successive row recursion enforce this for the cross-row bonds.",
+      "nonvacuity": "For positive height the horizontal set has three elements per row and the diagonal set has six per successive pair of rows.",
+      "quantifiers": "Each horizontal bond is included for every row and each adjacent column pair. Each diagonal is included for each adjacent row pair and adjacent column pair.",
+      "scope_and_credit": "The HDA geometry follows the OEIS NAME and explicit bond interpretation in the fixed archive lines 30–35.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty tail contributes zero and a single row contributes only its horizontal defect count. The filter remains valid at the first positive height.",
+      "clause": "exact-defects",
+      "conclusion": "Membership in the counted set requires exactly two monochromatic bonds in total, corresponding to exactly two mistakes in OEIS.",
+      "definitions": "bondDefects filters the finite column-pair set by equality of endpoint labels. defects and tailDefects sum these within rows and across adjacent rows.",
+      "dependencies": "The list of rows is constructed with List.ofFn. The local recursive functions and finite bond sets define the count without invoking an upstream theorem.",
+      "hypotheses": "Exactly two defects are required by equality with 2 in the filter. Every one of the three bond families is counted once.",
+      "nonvacuity": "At height one the row 0, 0, 0, 1 is canonical and has exactly two horizontal equal-label bonds, so the filter is meaningful.",
+      "quantifiers": "The defect test is applied to every candidate array individually, regardless of the number of distinct labels it uses.",
+      "scope_and_credit": "This is the fixed budget in OEIS A229633 NAME and in the archive statement echo, lines 41–44. Other defect budgets have separate scopes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first position, when present, must have label zero. The two-colour array 0, 0, 0, 1 at height one meets the order condition.",
+      "clause": "row-major-normalization",
+      "conclusion": "The predicate enforces introduction of labels in the order 0, 1, 2 and chooses the normalized arrays specified by the OEIS NAME.",
+      "definitions": "Canonical is specialized in a to Fin n × Fin 4 with the order lifted along finProdFinEquiv, so the index order is row-major.",
+      "dependencies": "The definition uses a local predicate and Mathlib finProdFinEquiv, with the stated lifted order used in both decidability and filtering.",
+      "hypotheses": "Only a label actually introduced triggers requirements on smaller labels. There is no extra requirement that all three labels occur.",
+      "nonvacuity": "The normalization predicate admits arrays, including constant-zero arrays before the defect filter and the height-one two-defect example after it.",
+      "quantifiers": "For every site i and every smaller label b, a strictly earlier site j must have label b. The quantifier applies to each array in the filter.",
+      "scope_and_credit": "The row-major rule is part of Hardin’s NAME in line 131 and the archive statement echo. It is a literal normalization of the count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the proposition is the identity at N = 10 and its last argument is 4. It covers all later heights with no underflow.",
+      "clause": "recurrence",
+      "conclusion": "The equality has coefficients 21, -159, 511, -636, 336, -64 in descending lag order. The Lean expression has exactly those signs and coefficients.",
+      "definitions": "The six terms use the same canonical count a at N minus one through N minus six. All arithmetic in the stated equality is over integers.",
+      "dependencies": "The target depends only on the definitions in the frozen Target.lean and Mathlib. The known solution cites the fixed upstream result with the same shifted indices.",
+      "hypotheses": "The only restriction on the recurrence index is N ≥ 10. The natural parameter n is unrestricted after the shift.",
+      "nonvacuity": "There is a genuine equality for every natural parameter including zero. The source shows concrete sequence values up to and beyond the first recurrence index.",
+      "quantifiers": "The source asks for every integer N at least ten. Writing N = n + 10 with n a natural number covers precisely those indices.",
+      "scope_and_credit": "The first empirical FORMULA at HTML line 232 is Hardin’s entry assertion. The fixed TrureTuring declaration proves this recurrence. Barker’s generating function and minimality have separate scopes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5d959352c53ed1553700bc6984b51afa84f8294508e4095c7dc0092ef7470f63",
+  "repository": "lean4human/L4H-20261210-123534-E238-hardin-a229633-two-defect-strip-recurrence",
+  "reviewer_operation": "site-review-cYBowUhdaIqoc6HKZ_QTqnUfCAZRWCinPSlV7r_SR1w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five anchored clauses exhaust the requested count and universal recurrence in the frozen manuscript. The actual decoded English and Chinese fields agree with each other and the fixed OEIS NAME, OFFSET and first FORMULA. The bounded bond families, exact budget, row-major order, natural-to-integer count arithmetic and the shift by ten are represented in the target. The separate Barker empirical generating function and archive minimality query are outside this registered recurrence and retained as distinct follow-up coordinates.",
+  "source_digest": "bd2726f79a3fdbf98fa0c057b4876e0b66ddb114f120a339ff7d0687f86f2d04",
+  "target_id": "proposition"
+}
