@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-123534-E238-hardin-a229633-two-defect-strip-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ count the $n\\times4$ arrays over $\\{0,1,2\\}$ that have exactly two bonds with equal endpoint labels. Read the array row by row, from left to right within each row. At every position, each label smaller than the one at that position must already have appeared. Is the following recurrence valid for every integer $n\\ge10$?\n\n$$\n\\begin{aligned}\na(n)={}&21a(n-1)-159a(n-2)+511a(n-3)\\\\\n      &-636a(n-4)+336a(n-5)-64a(n-6).\n\\end{aligned}\n$$",
+          "title": "Hardin’s empirical recurrence for OEIS A229633",
+          "value": "The recurrence reduces the exact count on strips of any length to a fixed set of initial counts. In the three-state antiferromagnetic Potts model on this strip, the counted arrays have exactly two unsatisfied bonds."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，设 $a(n)$ 为取值于 $\\{0,1,2\\}$ 的 $n\\times4$ 数组中恰有两条键的两端同色的数组数。按行从上到下、行内从左到右读取数组。每个位置上，比当前位置标签小的每个标签都须已经出现。对每个整数 $n\\ge10$，下列递推式是否成立？\n\n$$\n\\begin{aligned}\na(n)={}&21a(n-1)-159a(n-2)+511a(n-3)\\\\\n      &-636a(n-4)+336a(n-5)-64a(n-6).\n\\end{aligned}\n$$",
+          "title": "Hardin 的 OEIS A229633 经验递推式",
+          "value": "该递推式把任意长度条带的精确计数归约为一组固定的初始值。在此条带上的三态反铁磁 Potts 模型中，所计数组恰有两条未满足的键。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A229633, FORMULA (%F), first entry (“Empirical”, for n>9). NAME (%N) defines the array count, and OFFSET (%O) starts the sequence at 1.",
+        "path": "README.md",
+        "prior_credit": "TrureTuring contributors prove the complete recurrence for the literal normalized width-four count at every index at least 10. The pinned declaration is D5.S3.StatisticalMechanics.Potts.CrossedStripDefects.HardinA229633Strip.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "5ab121f54ba099343ead3a3c879cd881e23dc0ac",
+        "sha256": "bd2726f79a3fdbf98fa0c057b4876e0b66ddb114f120a339ff7d0687f86f2d04"
+      },
+      "state": "preparing",
+      "target_digest": "9637c6915cab143a3418eaa3c77967c03c51086fb9dabdf8db4eb75f016dae59"
+    }
+  }
 }
