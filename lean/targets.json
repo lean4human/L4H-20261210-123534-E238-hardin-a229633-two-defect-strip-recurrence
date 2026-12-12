@@ -24,6 +24,30 @@
           "value": "该递推式把任意长度条带的精确计数归约为一组固定的初始值。在此条带上的三态反铁磁 Potts 模型中，所计数组恰有两条未满足的键。"
         }
       },
+      "review": {
+        "boundary_cases": "Horizontal and diagonal bonds are bounded without wraparound. At the first recurrence index ten, the earliest lag is four. The auxiliary count at height zero is never used in the target.",
+        "correspondence": {
+          "conclusion": "For each index at least ten the count equals the signed six-term integer combination with coefficients 21, -159, 511, -636, 336 and -64 in lag order.",
+          "correspondence": "The target defines the literal count locally and quantifies over every natural number n with the left index shifted to n+10, hence all source recurrence indices. The Chinese and English statements express the same constraints.",
+          "definitions": "An n by four array with labels zero through two is a function on Fin n × Fin 4 into Fin 3. HDA finite bond sets, equality filters and the lifted row-major order give the source count.",
+          "hypotheses": "Height is a positive integer, array membership requires exactly two equal-label bonds and the smaller-label introduction rule, and recurrence indices must be at least ten.",
+          "reviewer": "site-review-cYBowUhdaIqoc6HKZ_QTqnUfCAZRWCinPSlV7r_SR1w",
+          "scope": "The frozen question is the first empirical recurrence only. The source entry author and formal proof contributors are separately credited. Barker’s generating function and the archive’s minimal-order follow-up retain separate coordinates.",
+          "source_statement": "OEIS A229633 HTML NAME line 131, OFFSET lines 181–184 and first FORMULA line 232, together with fixed archive lines 13–45, specify precisely the normalized two-defect array recurrence."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the counting predicates locally. The proof candidate imports the fixed TrureTuring module and uses its registered result via a count equality. Elaboration and proof verification are delegated to the service and repository CI.",
+        "domains": "Finite arrays are maps Fin n × Fin 4 → Fin 3. Natural cardinalities are cast to integers in the recurrence so that negative coefficients have their intended meaning.",
+        "evidence": {
+          "audit_sha256": "b92703a5b21b3830b245d081f02974059fb35b5e9d7af46251b3aec49aa904a4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5d959352c53ed1553700bc6984b51afa84f8294508e4095c7dc0092ef7470f63"
+        },
+        "nonvacuity": "Quantification over natural n is unconditional. The OEIS data include nonzero counts at all displayed heights, and a height-one canonical array 0,0,0,1 has precisely two defects.",
+        "preparer": "site-publication-5ab121f54ba099343ead3a3c879cd881e23dc0ac",
+        "reviewer": "site-review-cYBowUhdaIqoc6HKZ_QTqnUfCAZRWCinPSlV7r_SR1w",
+        "source_sha256": "bd2726f79a3fdbf98fa0c057b4876e0b66ddb114f120a339ff7d0687f86f2d04",
+        "target_digest": "9637c6915cab143a3418eaa3c77967c03c51086fb9dabdf8db4eb75f016dae59"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "5ab121f54ba099343ead3a3c879cd881e23dc0ac",
         "sha256": "bd2726f79a3fdbf98fa0c057b4876e0b66ddb114f120a339ff7d0687f86f2d04"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9637c6915cab143a3418eaa3c77967c03c51086fb9dabdf8db4eb75f016dae59"
     }
   }

@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ count the $n\\times4$ arrays over $\\{0,1,2\\}$ that have exactly two bonds with equal endpoint labels.",
+      "id": "array-domain",
+      "lean_fragment": "  (Finset.univ.filter fun A : Fin n × Fin 4 → Fin 3 =>\n    HardinA229633Target.defects HardinA229633Target.horizontal HardinA229633Target.between\n      (List.ofFn fun i j => A (i, j)) = 2 ∧\n    (@HardinA229633Target.Canonical (Fin n × Fin 4)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Rows have indices $0,\\ldots,n-1$ and columns have indices $0,\\ldots,3$. The bonds are exactly the following unordered pairs whenever both sites are in the array.\n\n$$\n\\{(i,j),(i,j+1)\\},\\qquad\n\\{(i,j),(i+1,j+1)\\},\\qquad\n\\{(i,j+1),(i+1,j)\\}.\n$$",
+      "id": "bond-geometry",
+      "lean_fragment": "def HardinA229633Target.horizontal : Finset (Fin 4 × Fin 4) :=\n  Finset.univ.image fun j : Fin 3 => (j.castSucc, j.succ)\n\n/-- Column pairs from one row to the next along the antidiagonal. -/\ndef HardinA229633Target.antidiagonal : Finset (Fin 4 × Fin 4) :=\n  Finset.univ.image fun j : Fin 3 => (j.succ, j.castSucc)\n\n/-- Both diagonal directions between successive rows. -/\ndef HardinA229633Target.between : Finset (Fin 4 × Fin 4) :=\n  HardinA229633Target.antidiagonal ∪ HardinA229633Target.antidiagonal.image Prod.swap",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "have exactly two bonds with equal endpoint labels.",
+      "id": "exact-defects",
+      "lean_fragment": "HardinA229633Target.defects HardinA229633Target.horizontal HardinA229633Target.between\n      (List.ofFn fun i j => A (i, j)) = 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Read the array row by row, from left to right within each row. At every position, each label smaller than the one at that position must already have appeared.",
+      "id": "row-major-normalization",
+      "lean_fragment": "def HardinA229633Target.Canonical {C : Type*} [LT C] {k : ℕ} (P : C → Fin k) : Prop :=\n  ∀ i b, b < P i → ∃ j, j < i ∧ P j = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the following recurrence valid for every integer $n\\ge10$?\n\n$$\n\\begin{aligned}\na(n)={}&21a(n-1)-159a(n-2)+511a(n-3)\\\\\n      &-636a(n-4)+336a(n-5)-64a(n-6).\n\\end{aligned}\n$$",
+      "id": "recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (HardinA229633Target.a (n + 10) : ℤ) =\n      21 * HardinA229633Target.a (n + 9) - 159 * HardinA229633Target.a (n + 8) +\n      511 * HardinA229633Target.a (n + 7) - 636 * HardinA229633Target.a (n + 6) +\n      336 * HardinA229633Target.a (n + 5) - 64 * HardinA229633Target.a (n + 4)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5ab121f54ba099343ead3a3c879cd881e23dc0ac",
+  "reading": {
+    "en": {
+      "contribution": "Formalize the literal finite count, the horizontal and two diagonal bond families and normalization, and the empirical recurrence at every index at least ten. Cite the registered complete recurrence theorem for the proof.",
+      "credit": "The entry is credited to R. H. Hardin, dated 27 September 2013 in its AUTHOR field. The first empirical recurrence is undated within the fixed entry. TrureTuring contributors supplied the pinned formal proof. Colin Barker supplied the separate empirical generating function on 20 September 2018.",
+      "motivation": "A229633 counts row-major normalized three-colour strip configurations with exactly two monochromatic bonds. A uniform recurrence determines the exact counts at all subsequent heights from a fixed set of initial values.",
+      "statement": "For each positive integer $n$, let $a(n)$ count the $n\\times4$ arrays over $\\{0,1,2\\}$ that have exactly two bonds with equal endpoint labels. Read the array row by row, from left to right within each row. At every position, each label smaller than the one at that position must already have appeared. Is the following recurrence valid for every integer $n\\ge10$?\n\n$$\n\\begin{aligned}\na(n)={}&21a(n-1)-159a(n-2)+511a(n-3)\\\\\n      &-636a(n-4)+336a(n-5)-64a(n-6).\n\\end{aligned}\n$$",
+      "title": "Hardin’s empirical recurrence for OEIS A229633"
+    },
+    "zh": {
+      "contribution": "形式化字面数组计数、水平与两个对角方向的键、颜色引入次序以及对所有不小于十的下标成立的经验递推式，并引用已登记的完整递推证明。",
+      "credit": "OEIS 条目的 AUTHOR 栏署名 R. H. Hardin，日期为 2013 年 9 月 27 日。第一条经验递推式本身未单独标注日期。固定版本中完整形式化解答归功于 TrureTuring 贡献者。Colin Barker 于 2018 年 9 月 20 日给出的经验生成函数是另一项声明。",
+      "motivation": "A229633 计数按行规范化的三色条带数组，其中恰有两条同色端点的键。统一的递推式可由固定的一组初始计数确定后续任意高度的精确计数。",
+      "statement": "对每个正整数 $n$，设 $a(n)$ 为取值于 $\\{0,1,2\\}$ 的 $n\\times4$ 数组中恰有两条键的两端同色的数组数。按行从上到下、行内从左到右读取数组。每个位置上，比当前位置标签小的每个标签都须已经出现。对每个整数 $n\\ge10$，下列递推式是否成立？\n\n$$\n\\begin{aligned}\na(n)={}&21a(n-1)-159a(n-2)+511a(n-3)\\\\\n      &-636a(n-4)+336a(n-5)-64a(n-6).\n\\end{aligned}\n$$",
+      "title": "Hardin 的 OEIS A229633 经验递推式"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-123534-E238-hardin-a229633-two-defect-strip-recurrence",
+  "review_scope": {
+    "boundary_cases": "Horizontal and diagonal bonds are bounded without wraparound. At the first recurrence index ten, the earliest lag is four. The auxiliary count at height zero is never used in the target.",
+    "correspondence": {
+      "conclusion": "For each index at least ten the count equals the signed six-term integer combination with coefficients 21, -159, 511, -636, 336 and -64 in lag order.",
+      "correspondence": "The target defines the literal count locally and quantifies over every natural number n with the left index shifted to n+10, hence all source recurrence indices. The Chinese and English statements express the same constraints.",
+      "definitions": "An n by four array with labels zero through two is a function on Fin n × Fin 4 into Fin 3. HDA finite bond sets, equality filters and the lifted row-major order give the source count.",
+      "hypotheses": "Height is a positive integer, array membership requires exactly two equal-label bonds and the smaller-label introduction rule, and recurrence indices must be at least ten.",
+      "reviewer": "site-review-cYBowUhdaIqoc6HKZ_QTqnUfCAZRWCinPSlV7r_SR1w",
+      "scope": "The frozen question is the first empirical recurrence only. The source entry author and formal proof contributors are separately credited. Barker’s generating function and the archive’s minimal-order follow-up retain separate coordinates.",
+      "source_statement": "OEIS A229633 HTML NAME line 131, OFFSET lines 181–184 and first FORMULA line 232, together with fixed archive lines 13–45, specify precisely the normalized two-defect array recurrence."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the counting predicates locally. The proof candidate imports the fixed TrureTuring module and uses its registered result via a count equality. Elaboration and proof verification are delegated to the service and repository CI.",
+    "domains": "Finite arrays are maps Fin n × Fin 4 → Fin 3. Natural cardinalities are cast to integers in the recurrence so that negative coefficients have their intended meaning.",
+    "nonvacuity": "Quantification over natural n is unconditional. The OEIS data include nonzero counts at all displayed heights, and a height-one canonical array 0,0,0,1 has precisely two defects.",
+    "preparer": "site-publication-5ab121f54ba099343ead3a3c879cd881e23dc0ac",
+    "reviewer": "site-review-cYBowUhdaIqoc6HKZ_QTqnUfCAZRWCinPSlV7r_SR1w",
+    "source_sha256": "bd2726f79a3fdbf98fa0c057b4876e0b66ddb114f120a339ff7d0687f86f2d04",
+    "target_digest": "9637c6915cab143a3418eaa3c77967c03c51086fb9dabdf8db4eb75f016dae59"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A229633, FORMULA (%F), first entry (“Empirical”, for n>9). NAME (%N) defines the array count, and OFFSET (%O) starts the sequence at 1.",
+    "path": "README.md",
+    "prior_credit": "TrureTuring contributors prove the complete recurrence for the literal normalized width-four count at every index at least 10. The pinned declaration is D5.S3.StatisticalMechanics.Potts.CrossedStripDefects.HardinA229633Strip.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "5ab121f54ba099343ead3a3c879cd881e23dc0ac",
+    "sha256": "bd2726f79a3fdbf98fa0c057b4876e0b66ddb114f120a339ff7d0687f86f2d04"
+  },
+  "source_digest": "bd2726f79a3fdbf98fa0c057b4876e0b66ddb114f120a339ff7d0687f86f2d04",
+  "sources": {
+    "README.md": {
+      "sha256": "bd2726f79a3fdbf98fa0c057b4876e0b66ddb114f120a339ff7d0687f86f2d04"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev HardinA229633Target.Row (q k : ℕ) := Fin k → Fin q\n\n/-- Column pairs of the horizontal bonds within a row. -/\ndef HardinA229633Target.horizontal : Finset (Fin 4 × Fin 4) :=\n  Finset.univ.image fun j : Fin 3 => (j.castSucc, j.succ)\n\n/-- Column pairs from one row to the next along the antidiagonal. -/\ndef HardinA229633Target.antidiagonal : Finset (Fin 4 × Fin 4) :=\n  Finset.univ.image fun j : Fin 3 => (j.succ, j.castSucc)\n\n/-- Both diagonal directions between successive rows. -/\ndef HardinA229633Target.between : Finset (Fin 4 × Fin 4) :=\n  HardinA229633Target.antidiagonal ∪ HardinA229633Target.antidiagonal.image Prod.swap\n\ndef HardinA229633Target.bondDefects {q k : ℕ} (E : Finset (Fin k × Fin k))\n    (r t : HardinA229633Target.Row q k) : ℕ :=\n  (E.filter fun e => r e.1 = t e.2).card\n\ndef HardinA229633Target.tailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    HardinA229633Target.Row q k → List (HardinA229633Target.Row q k) → ℕ\n  | _, [] => 0\n  | r, t :: ts => HardinA229633Target.bondDefects V r t +\n      HardinA229633Target.bondDefects H t t + HardinA229633Target.tailDefects H V t ts\n\ndef HardinA229633Target.defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    List (HardinA229633Target.Row q k) → ℕ\n  | [] => 0\n  | r :: rs => HardinA229633Target.bondDefects H r r + HardinA229633Target.tailDefects H V r rs\n\n/-- Every smaller label must have appeared at an earlier position. -/\ndef HardinA229633Target.Canonical {C : Type*} [LT C] {k : ℕ} (P : C → Fin k) : Prop :=\n  ∀ i b, b < P i → ∃ j, j < i ∧ P j = b\n\n/-- The canonical array count for exactly two monochromatic bonds. -/\ndef HardinA229633Target.a (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun A : Fin n × Fin 4 → Fin 3 =>\n    @HardinA229633Target.Canonical (Fin n × Fin 4)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A) :=\n    fun _ => by unfold HardinA229633Target.Canonical; infer_instance\n  (Finset.univ.filter fun A : Fin n × Fin 4 → Fin 3 =>\n    HardinA229633Target.defects HardinA229633Target.horizontal HardinA229633Target.between\n      (List.ofFn fun i j => A (i, j)) = 2 ∧\n    (@HardinA229633Target.Canonical (Fin n × Fin 4)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)).card\n\n/-- The recurrence at every index at least ten. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (HardinA229633Target.a (n + 10) : ℤ) =\n      21 * HardinA229633Target.a (n + 9) - 159 * HardinA229633Target.a (n + 8) +\n      511 * HardinA229633Target.a (n + 7) - 636 * HardinA229633Target.a (n + 6) +\n      336 * HardinA229633Target.a (n + 5) - 64 * HardinA229633Target.a (n + 4)\n",
+    "state": "preparing",
+    "target_digest": "9637c6915cab143a3418eaa3c77967c03c51086fb9dabdf8db4eb75f016dae59"
+  },
+  "target_id": "proposition"
+}
